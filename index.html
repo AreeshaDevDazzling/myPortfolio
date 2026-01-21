@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <!-- box-icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- font awesome cdnjs link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- /css file link -->
+    <link rel="stylesheet" href="portfolio.css">
+    <style>
+        /* Mobile Menu Fix */
+        #menu-icon {
+            cursor: pointer;
+            font-size: 2.5rem;
+            z-index: 1001;
+        }
+        
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .menu-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 280px;
+                height: 100vh;
+                background: var(--bg-color);
+                padding-top: 80px;
+                transition: left 0.4s ease;
+                z-index: 999;
+                box-shadow: 2px 0 15px rgba(0,0,0,0.2);
+            }
+            
+            .navbar.active {
+                left: 0;
+            }
+            
+            .navbar a {
+                display: block;
+                padding: 15px 30px;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                font-size: 1.1rem;
+            }
+            
+            /* Close button for mobile menu */
+            .close-menu {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                font-size: 2rem;
+                color: var(--text-color);
+                cursor: pointer;
+                display: none;
+            }
+            
+            .navbar.active .close-menu {
+                display: block;
+            }
+            
+            /* Fix project timeline circle */
+            .project-item {
+                padding-left: 0 !important;
+                margin-left: 0 !important;
+            }
+            
+            .project-timeline::before {
+                left: 30px !important;
+            }
+            
+            .project-item::before {
+                left: 26px !important;
+                top: 35px !important;
+                width: 16px !important;
+                height: 16px !important;
+            }
+            
+            .project-date {
+                width: 80px !important;
+                margin-left: 0 !important;
+                margin-bottom: 15px !important;
+                position: relative !important;
+                z-index: 10 !important;
+            }
+            
+            /* Body no-scroll when menu is open */
+            body.menu-open {
+                overflow: hidden;
+            }
+        }
+        
+        /* Header styling */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: var(--bg-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            color: var(--text-color);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        /* Remove slow animations */
+        .project-item {
+            animation-duration: 0.3s !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- header design -->
+    <header class="header">
+        <a href="#" class="logo">Portfolio</a>
+        <i class='bx bx-menu' id="menu-icon"></i> 
+        <nav class="navbar" id="navbar">
+            <i class='bx bx-x close-menu' id="close-menu"></i>
+            <a href="#home" class="active" onclick="closeMenu()">Home</a>
+            <a href="#about" onclick="closeMenu()">About</a>
+            <a href="#education" onclick="closeMenu()">Education</a>
+            <a href="#Skill" onclick="closeMenu()">Skill</a>
+            <a href="#Project" onclick="closeMenu()">Project</a>
+            <a href="#stats" onclick="closeMenu()">Stats</a>
+            <a href="#developer" onclick="closeMenu()">Developer</a>
+            <a href="#Contact" onclick="closeMenu()">Contact</a>
+        </nav>
+        <div class="menu-overlay" id="menu-overlay"></div>
+    </header>
+
+    <!-- Rest of your HTML remains the same -->
+    <!-- home section design -->
+    <section class="home" id="home">
+        <div class="home-content">
+            <h3>Hello,It's Me</h3>
+            <h1>Areesha</h1>
+            <h3>And I'm a <span>Software Engineer</span></h3>
+            <p> Specialized domain in web development. Building scalable solutions with modern tech stack. Passionate about scalable architecture & intuitive UX <br> </p>
+            <div class="social-media">
+                <a href="http://pk.linkedin.com/in/areesha-khan-34386728b"><i class='bx bxl-linkedin'></i></a>
+                <a href="https://github.com/AreeshaDevDazzling"><i class='bx bxl-github'></i></a>
+                <a href="https://www.instagram.com/fille__solitaire"><i class='bx bxl-instagram-alt' ></i></a>
+            </div>
+            <a href="./areeshanew.pd" target="_blank" download class="btn">Download Resume</a> 
+        </div>
+        <img style="border-radius: 50%; " src="image5.png" height="450" width="300" alt="" class="profile-img">
+    </section>
+
+    <!-- About section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <h2 class="heading">About <span>Me</span></h2>
+            <h3>Software Engineer</h3>
+            <p> 🌟 Innovative Software Engineer specializing in full-stack development with expertise in building scalable web applications, AI-powered solutions. Passionate about transforming complex problems into elegant, user-centric solutions using modern technologies including Python, JavaScript, Node.js, and cloud platforms. With a strong foundation in system design and agile methodologies, I deliver robust, maintainable code while focusing on performance optimization and seamless user experiences. Currently enhancing my skills integration and real-time applications, I thrive in collaborative environments where I can contribute to impactful projects from concept to deployment. Let's connect and build the future, one line of code at a time.</p>
+            <p>If you are looking for a motivated and dedicated Developer, I am available for work opportunities and excited to contribute to projects that allow me to expand my experience and knowledge.</p>
+            <a href="#" class="btn">Read More</a>
+        </div>
+    </section>
+
+    <!-- Education Section (content remains the same) -->
+    <section class="education" id="education">
+        <h2 class="heading">My <span>Education</span></h2>
+        <div class="education-container">
+            
+            <div class="education-item">
+                <div class="education-header">
+                    <div class="education-title">
+                        <h3>Matriculation (Science)</h3>
+                        <p>2017 - 2019</p>
+                    </div>
+                    <div class="education-location">
+                        <p><i class='bx bx-building'></i> Federal Board</p>
+                    </div>
+                </div>
+                <div class="education-content">
+                    <p>Completed science subjects with focus on mathematics and computer studies, laying foundation for technical education.</p>
+                </div>
+            </div>
+
+            <div class="education-item">
+                <div class="education-header">
+                    <div class="education-title">
+                        <h3>Intermediate in Computer Science (ICS)</h3>
+                        <p>2019 - 2021</p>
+                    </div>
+                    <div class="education-location">
+                        <p><i class='bx bx-building'></i> Federal Board</p>
+                    </div>
+                </div>
+                <div class="education-content">
+                    <p>Specialized in computer science with programming fundamentals, database concepts, and software development basics.</p>
+                </div>
+            </div>
+
+            <div class="education-item">
+                <div class="education-header">
+                    <div class="education-title">
+                        <h3>Bachelors in Computer Science (BSCS)</h3>
+                        <p>2021 - 2025</p>
+                    </div>
+                    <div class="education-location">
+                        <p><i class='bx bx-building'></i> University</p>
+                    </div>
+                </div>
+                <div class="education-content">
+                    <p>Pursuing comprehensive computer science education focusing on software engineering, algorithms, web technologies, and AI/ML.</p>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Skill Section (content remains the same) -->
+    <section class="Skill" id="Skill">
+        <h2 class="heading">My <span>Skills</span></h2>
+        <div class="skill-container">
+            
+            <!-- Programming Languages -->
+            <div class="skill-accordion">
+                <div class="accordion-header">
+                    <h3>Programming Languages</h3>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="accordion-content">
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>HTML</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" data-width="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>CSS</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" data-width="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>JavaScript</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" data-width="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>Python</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" data-width="70"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>C++</span>
+                            <span>45%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" data-width="45"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frameworks and Libraries -->
+            <div class="skill-accordion">
+                <div class="accordion-header">
+                    <h3>Frameworks & Libraries</h3>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="accordion-content">
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>Node.js</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" data-width="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>jQuery</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" data-width="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>Bootstrap</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" data-width="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>NumPy</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" data-width="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>Pandas</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" data-width="70"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Databases -->
+            <div class="skill-accordion">
+                <div class="accordion-header">
+                    <h3>Databases</h3>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="accordion-content">
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>MongoDB</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" data-width="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>MySQL</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" data-width="75"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Work -->
+            <div class="skill-accordion">
+                <div class="accordion-header">
+                    <h3>Course Work</h3>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="accordion-content">
+                    <div class="course-item">
+                        <h4>Object Oriented Programming (OOP)</h4>
+                        <p>Mastered principles of encapsulation, inheritance, polymorphism, and abstraction</p>
+                    </div>
+                    <div class="course-item">
+                        <h4>Database Management System (DBMS)</h4>
+                        <p>Designed and implemented relational databases with SQL queries</p>
+                    </div>
+                    <div class="course-item">
+                        <h4>Data Structures & Algorithms</h4>
+                        <p>Implemented efficient algorithms for problem-solving and optimization</p>
+                    </div>
+                    <div class="course-item">
+                        <h4>Software Engineering</h4>
+                        <p>Studied software development lifecycle, agile methodologies, and project management</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="skill-accordion">
+                <div class="accordion-header">
+                    <h3>Certifications</h3>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="accordion-content">
+                    <div class="cert-item">
+                        <h4>Web Developer & Designer</h4>
+                        <p><span>NAVTACC</span> - Professional certification in web development and design</p>
+                    </div>
+                    <div class="cert-item">
+                        <h4>C++ Programming Certification</h4>
+                        <p><span>Coursera/Codecademy</span> - Advanced C++ programming and object-oriented design</p>
+                    </div>
+                    <div class="cert-item">
+                        <h4>Networking Fundamentals</h4>
+                        <p><span>Cisco Networking Academy</span> - CCNA preparation, network protocols, and infrastructure</p>
+                    </div>
+                    <div class="cert-item">
+                        <h4>WordPress Development</h4>
+                        <p><span>Digiskill</span> - Content management system development and customization</p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Project Section (content remains the same) -->
+    <section class="Project" id="Project">
+        <h2 class="heading">My <span>Projects</span></h2>
+        <div class="project-timeline">
+            
+            <div class="project-item">
+                <div class="project-date">
+                    <span class="month">May</span>
+                    <span class="day">2024</span>
+                </div>
+                <div class="project-content">
+                    <h3>Travel Recommendation with AI</h3>
+                    <p class="project-company">Personal Project</p>
+                    <p class="project-description">Developed an AI-powered travel recommendation system that suggests personalized destinations based on user preferences, budget, and travel history.</p>
+                    <div class="project-tech">
+                        <span>Python</span>
+                        <span>Flask</span>
+                        <span>JavaScript<span>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-date">
+                    <span class="month">Dec</span>
+                    <span class="day">2025</span>
+                </div>
+                <div class="project-content">
+                    <h3>On-demand Food Delivery Web App</h3>
+                    <p class="project-company">Final Year Project</p>
+                    <p class="project-description">Built a full-stack food delivery platform with real-time order tracking, payment integration, restaurant dashboard, and customer review system. Features include live order updates and SMS notifications.</p>
+                    <div class="project-tech">
+                        <span>HTML</span>
+                        <span>MongoDB</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-date">
+                    <span class="month">Mar</span>
+                    <span class="day">2023</span>
+                </div>
+                <div class="project-content">
+                    <h3>Real Estate Website</h3>
+                    <p class="project-company">Freelance Project</p>
+                    <p class="project-description">Created a comprehensive real estate platform with property listings, advanced search filters, virtual tours, agent management system, and mortgage calculator.</p>
+                    <div class="project-tech">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>MySQL</span>
+                        <span>JavaScript</span>
+                        <span>Bootstrap</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-date">
+                    <span class="month">Jan</span>
+                    <span class="day">2024</span>
+                </div>
+                <div class="project-content">
+                    <h3>E-commerce Shopping Website</h3>
+                    <p class="project-company">Academic Project</p>
+                    <p class="project-description">Designed and developed a fully functional e-commerce platform with shopping cart, user authentication, product categorization, admin dashboard, and payment gateway integration.</p>
+                    <div class="project-tech">
+                        <span>HTML/CSS</span>
+                        <span>JavaScript</span>
+                        <span>PHP</span>
+                        <span>MySQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-date">
+                    <span class="month">Feb</span>
+                    <span class="day">2024</span>
+                </div>
+                <div class="project-content">
+                    <h3>Game Zone Platform</h3>
+                    <p class="project-company">Personal Project</p>
+                    <p class="project-description">Built an interactive gaming platform featuring multiple browser-based games with score tracking, user profiles, leaderboards, and real-time multiplayer functionality.</p>
+                    <div class="project-tech">
+                        <span>JavaScript</span>
+                        <span>Canvas API</span>
+                        <span>Node.js</span>
+                        <span>HTML/CSS</span>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Stats Section (content remains the same) -->
+    <section class="stats" id="stats">
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-icon">
+                    <i class='bx bxs-briefcase'></i>
+                </div>
+                <h3>1+ </h3>
+                <p>Year Experience</p>
+                <div class="stat-desc">
+                    <p>Hands-on experience in full-stack development and software engineering</p>
+                </div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon">
+                    <i class='bx bxs-layer'></i>
+                </div>
+                <h3>12+</h3>
+                <p>Projects Completed</p>
+                <div class="stat-desc">
+                    <p>From simple websites to complex web applications and AI systems</p>
+                </div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon">
+                    <i class='bx bxs-cog'></i>
+                </div>
+                <h3>8+</h3>
+                <p>Technologies Mastered</p>
+                <div class="stat-desc">
+                    <p>Proficient in modern web technologies, frameworks, and tools</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developer Info Section (content remains the same) -->
+    <section class="developer" id="developer">
+        <div class="developer-container">
+            <div class="developer-content">
+                <h2 class="heading">About Me as a <span>Developer</span></h2>
+                <div class="developer-text">
+                    <p>💻 I'm a passionate web developer who loves turning complex problems into simple, beautiful solutions.</p>
+                    <p>🚀 With a focus on clean code and user-centric design, I build applications that are both functional and delightful.</p>
+                    <p>🔧 I thrive on learning new technologies and adapting to the ever-evolving tech landscape.</p>
+                    <p>✨ My goal is to create meaningful digital experiences that make a difference in people's lives.</p>
+                </div>
+                
+                <div class="developer-links">
+                    <a href="https://github.com/AreeshaDevDazzling" class="dev-link" target="_blank">
+                        <div class="link-icon">
+                            <i class='bx bxl-github'></i>
+                        </div>
+                        <span>GitHub</span>
+                    </a>
+                    
+                    <a href="mailto:areesha588985@gmail.com" class="dev-link" target="_blank">
+                        <div class="link-icon">
+                            <i class='bx bxl-gmail'></i>
+                        </div>
+                        <span>Gmail</span>
+                    </a>
+                    
+                    <a href="https://www.linkedin.com/in/areesha-khan-34386728b/" class="dev-link" target="_blank">
+                        <div class="link-icon">
+                            <i class='bx bxl-linkedin'></i>
+                        </div>
+                        <span>LinkedIn</span>
+                    </a>
+                    
+                    <a href="https://wa.me/93411588985" class="dev-link" target="_blank">
+                        <div class="link-icon">
+                            <i class='bx bxl-whatsapp'></i>
+                        </div>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact section -->
+    <section class="Contact" id="Contact">
+        <h2 class="heading">Contact<span> Me!</span>  </h2> 
+        <form action="#">
+            <div class="input-box">
+                <input type="text" placeholder="Full Name">
+                <input type="email" placeholder="Email Address">
+            </div>
+            <div class="input-box">
+                <input type="Number" placeholder="Mobile Number">
+                <input type="text" placeholder="Email Subject">
+            </div>
+            <textarea name="" id="" cols="30" rows="10" placeholder="Your Message"></textarea>
+            <input type="Submit" value="Send Message" class="btn">
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-text">
+            <p>Copyright &copy; 2026 My Portfolio | All Rights Reserved.</p>
+        </div>
+        <div class="footer-iconTop">
+            <a href="#home"><i class='bx bx-up-arrow-alt'></i></a>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+    
+    <!-- Fixed Mobile Menu JavaScript -->
+    <script>
+        // Mobile menu functionality
+        const menuIcon = document.getElementById('menu-icon');
+        const navbar = document.getElementById('navbar');
+        const menuOverlay = document.getElementById('menu-overlay');
+        const closeMenuBtn = document.getElementById('close-menu');
+        const body = document.body;
+
+        // Function to open menu
+        function openMenu() {
+            navbar.classList.add('active');
+            menuOverlay.classList.add('active');
+            body.classList.add('menu-open');
+            menuIcon.classList.remove('bx-menu');
+            menuIcon.classList.add('bx-x');
+        }
+
+        // Function to close menu
+        function closeMenu() {
+            navbar.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            body.classList.remove('menu-open');
+            menuIcon.classList.remove('bx-x');
+            menuIcon.classList.add('bx-menu');
+        }
+
+        // Event listeners
+        if (menuIcon) {
+            menuIcon.addEventListener('click', openMenu);
+        }
+
+        if (closeMenuBtn) {
+            closeMenuBtn.addEventListener('click', closeMenu);
+        }
+
+        if (menuOverlay) {
+            menuOverlay.addEventListener('click', closeMenu);
+        }
+
+        // Close menu when clicking on nav links
+        document.querySelectorAll('.navbar a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        // Close menu on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && navbar.classList.contains('active')) {
+                closeMenu();
+            }
+        });
+
+        // Rest of your JavaScript (accordions, stats, etc.)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Accordion functionality for skill section
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    const icon = this.querySelector('.toggle-icon');
+                    
+                    content.classList.toggle('active');
+                    
+                    if (content.classList.contains('active')) {
+                        icon.textContent = '-';
+                        setTimeout(() => {
+                            const progressBars = content.querySelectorAll('.progress');
+                            progressBars.forEach(bar => {
+                                const width = bar.getAttribute('data-width');
+                                bar.style.width = width + '%';
+                            });
+                        }, 50);
+                    } else {
+                        icon.textContent = '+';
+                    }
+                    
+                    accordionHeaders.forEach(otherHeader => {
+                        if (otherHeader !== this) {
+                            const otherContent = otherHeader.nextElementSibling;
+                            const otherIcon = otherHeader.querySelector('.toggle-icon');
+                            otherContent.classList.remove('active');
+                            otherIcon.textContent = '+';
+                        }
+                    });
+                });
+            });
+
+            // Counter animation for stats
+            const statBoxes = document.querySelectorAll('.stat-box h3');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const stat = entry.target;
+                        let text = stat.textContent;
+                        const target = parseInt(text.replace(/[^0-9]/g, ''));
+                        let count = 0;
+                        const increment = target / 20;
+                        const timer = setInterval(() => {
+                            count += increment;
+                            if (count >= target) {
+                                count = target;
+                                clearInterval(timer);
+                            }
+                            stat.textContent = Math.floor(count) + (text.includes('+') ? '+' : '');
+                        }, 20);
+                        observer.unobserve(stat);
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            statBoxes.forEach(stat => observer.observe(stat));
+            
+            // Show project items immediately
+            const projectItems = document.querySelectorAll('.project-item');
+            projectItems.forEach(item => {
+                item.style.opacity = '1';
+                item.style.transform = 'none';
+            });
+            
+            // Faster scroll reveal animations
+            if (typeof ScrollReveal !== 'undefined') {
+                ScrollReveal().reveal('.home-content, .heading', { 
+                    origin: 'top',
+                    distance: '50px',
+                    duration: 800,
+                    reset: false
+                });
+                
+                ScrollReveal().reveal('.home-img, .about-content, .project-item, .stat-box, .developer-text p', { 
+                    origin: 'bottom',
+                    distance: '50px',
+                    duration: 800,
+                    delay: 100,
+                    reset: false
+                });
+                
+                ScrollReveal().reveal('.skill-accordion', { 
+                    origin: 'left',
+                    distance: '50px',
+                    duration: 800,
+                    delay: 150,
+                    reset: false
+                });
+                
+                ScrollReveal().reveal('.education-item, .dev-link', { 
+                    origin: 'right',
+                    distance: '50px',
+                    duration: 800,
+                    delay: 100,
+                    reset: false
+                });
+            }
+        });
+    </script>
+    
+</body>
+</html>
